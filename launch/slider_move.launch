@@ -1,0 +1,15 @@
+<launch>
+    <arg name="controller" default="forward_cartesian_traj_controller"/>
+    <arg name="base_frame" default="base"/>
+    <arg name="ee_frame" default="tool0_controller"/>
+
+    <node pkg="ur_handeye_calib" type="slider_move.py" name="ur_slider_mover" output="screen">
+        <param name="cartesian_controller" value="$(arg controller)"/>
+        <param name="base_frame" value="$(arg base_frame)"/>
+        <param name="ee_frame" value="$(arg ee_frame)"/>
+        <param name="default_duration" value="5.0"/>
+    </node>
+
+    <node name="rqt_reconfigure" pkg="rqt_reconfigure" type="rqt_reconfigure" output="screen">
+    </node>
+</launch>
